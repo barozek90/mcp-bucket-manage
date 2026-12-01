@@ -1,0 +1,42 @@
+{
+  "mcpServers": {
+    "swift-s3": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/barozek90/mcp-bucket-manage", "mcp-bucket-manage"],
+      "env": {
+        "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+        "S3_ENDPOINT_URL": "https://swift.example.com:8080",
+        "AWS_DEFAULT_REGION": "RegionOne",
+        "S3_BUCKET": "my-bucket",
+        "S3_CA_BUNDLE": "/etc/ssl/certs/internal-ca.pem",
+        "S3_LOCAL_ROOT": "/home/me/s3-transfer"
+      }
+    },
+    "aws-s3": {
+      "command": "uvx",
+      "args": ["--from", "git+ssh://git@github.com/barozek90/mcp-bucket-manage.git@main", "mcp-bucket-manage"],
+      "env": {
+        "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+        "AWS_DEFAULT_REGION": "eu-central-1",
+        "S3_BUCKET": "my-aws-bucket",
+        "S3_READ_ONLY": "true"
+      }
+    },
+    "swift-s3-from-gitlab": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+ssh://git@gitlab.example.com/<group>/mcp-bucket-manage.git@v0.1.0",
+        "mcp-bucket-manage"
+      ],
+      "env": {
+        "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+        "S3_ENDPOINT_URL": "https://swift.example.com:8080",
+        "AWS_DEFAULT_REGION": "RegionOne"
+      }
+    }
+  }
+}
